@@ -1,17 +1,28 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
 import './App.css'
+import Body from './Body'
+import Login from './Login'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Profile from './Profile'
+import { Provider } from "react-redux";
+import appStore from './utils/appStore'
+import Feed from './Feed'
 
 function App() {
-  // const [count, setCount] = useState(0)
-
   return (
     <>
-   
-      <h1>hello</h1>
-      
+    <Provider store={appStore}>
+  <BrowserRouter basename='/'>
+  <Routes>
+    <Route path="/" element={<Body/>}>
+     <Route path="/" element={<Feed/>}></Route>
+    <Route path="/login" element={<Login/>}></Route>
+       <Route path="/profile" element={<Profile/>}></Route>
+    </Route>
+  </Routes>
+  </BrowserRouter>
+   </Provider>
     </>
+   
   )
 }
 
